@@ -130,12 +130,16 @@ const pin = (x, y, w, h, r) => {
   return [x + w / 2 + half * Math.sin(rad), y + half - half * Math.cos(rad)]
 }
 const hub = pin(640, 360, 328, 230, 1)
-const strings = cards.map(c => pin(c.x, c.y, 228, c.h + 64, c.r))
+const sag = ([x, y]) => {
+  const drop = Math.hypot(hub[0] - x, hub[1] - y) * 0.06
+  return `M${x},${y} Q${(x + hub[0]) / 2},${(y + hub[1]) / 2 + drop} ${hub[0]},${hub[1]}`
+}
+const strings = cards.map(c => sag(pin(c.x, c.y, 228, c.h + 64, c.r)))
 </script>
 
 <div class="cork"></div>
 <div class="wall-title"><div class="kicker">but wait</div><h2>You have more tattoos than you think</h2></div>
-<svg class="wall-strings" viewBox="0 0 1600 854"><line v-for="([x, y], i) in strings" :key="i" :x1="x" :y1="y" :x2="hub[0]" :y2="hub[1]" class="slidev-vclick-target" :class="{ 'slidev-vclick-hidden': $clicks <= i }"/></svg>
+<svg class="wall-strings" viewBox="0 0 1600 854"><defs><filter id="wire-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter></defs><g v-for="(d, i) in strings" :key="i" class="slidev-vclick-target" :class="{ 'slidev-vclick-hidden': $clicks <= i }"><path :d="d" class="wire-shadow"/><path :d="d" class="wire-core"/><path :d="d" class="wire-shine"/></g></svg>
 <Polaroid v-for="c in cards" :key="c.body" :x="c.x" :y="c.y" :w="200" :h="c.h" :r="c.r" :cap="c.cap" class="pin sm slidev-vclick-target" :class="{ 'slidev-vclick-hidden': $clicks < c.s, mine: c.mine }"><div class="wall-card">{{ c.body }}</div></Polaroid>
 <Polaroid :x="640" :y="360" :w="300" :h="150" :r="1" cap="what Claude actually reads" class="pin prompt-card"><div class="wall-card prompt">THE PROMPT</div></Polaroid>
 <div v-click="7" class="up hand amber-t wall-punch">You only wrote one of them.</div>

@@ -324,7 +324,10 @@ svg.chart .rule-t { fill: var(--ink); font: 26px var(--type); }
 .wall-title { position: absolute; left: 72px; top: 36px; z-index: 6; }
 .wall-title .kicker { color: #e8d8c0; }
 .wall-strings { position: absolute; inset: 0; width: 1600px; height: 854px; z-index: 7; pointer-events: none; }
-.wall-strings line { stroke: #b3261e; stroke-width: 4; }
+.wall-strings path { fill: none; stroke-linecap: round; }
+.wall-strings .wire-shadow { stroke: #000; stroke-opacity: .5; stroke-width: 3; filter: url(#wire-blur); transform: translate(4px, 9px); }
+.wall-strings .wire-core { stroke: #7a3e12; stroke-width: 3.5; }
+.wall-strings .wire-shine { stroke: #f0a35e; stroke-width: 1.2; transform: translateY(-.8px); }
 .wall-card { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font: 20px var(--mono); color: #cfc3b2; padding: 6px; }
 .wall-card.prompt { font: 44px var(--hand); color: var(--amber); }
 .polaroid.mine { outline: 5px solid var(--amber); }
